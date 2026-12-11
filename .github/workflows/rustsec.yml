@@ -1,0 +1,38 @@
+name: RustSec
+
+on:
+  push:
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - .github/workflows/rustsec.yml
+  pull_request:
+    paths:
+      - Cargo.toml
+      - Cargo.lock
+      - .github/workflows/rustsec.yml
+  schedule:
+    - cron: '24 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  advisories:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable install cargo-deny --locked --version 0.22.3
+      - name: Check release targets for known vulnerabilities
+        run: |
+          cargo +stable deny --locked \
+            --target aarch64-apple-darwin \
+            --target x86_64-apple-darwin \
+            --target x86_64-pc-windows-msvc \
+            --target x86_64-unknown-linux-gnu \
+            check --hide-inclusion-graph --show-stats advisories

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.4
+
+- Update serde_json to 1.0.157 to address three RustSec advisories. Replace the withdrawn releases of serde, serde_core, serde_derive and pin-project-lite.
+- Pin GitHub Actions to full commit SHAs and check the locked dependency graph for RustSec advisories on dependency changes and every week.
+
 ## 1.8.3
 
 - Open sign-in links with the registered Windows browser and report a launch failure.

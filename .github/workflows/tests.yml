@@ -36,7 +36,7 @@ jobs:
         run: |
           echo '::error::Run signed builds from main.'
           exit 1
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Install Rust components
@@ -102,7 +102,7 @@ jobs:
           target/release/ibfetch --version
           mkdir -p rust-artifacts
           tar -czf rust-artifacts/ibfetch-linux-x64.tar.gz -C target/release ibfetch -C "$GITHUB_WORKSPACE" LICENSE
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ibfetch-${{ matrix.artifact }}
           path: rust-artifacts/
