@@ -2,8 +2,8 @@
 
 ## 1.8.4
 
-- Update serde_json to 1.0.157 to address three RustSec advisories. Replace the withdrawn releases of serde, serde_core, serde_derive and pin-project-lite.
-- Pin GitHub Actions to full commit SHAs and check the locked dependency graph for RustSec advisories on dependency changes and every week.
+- Fixed three security issues in a library ibfetch uses to read data and updated several other libraries.
+- Added weekly checks for newly reported security issues in the libraries ibfetch uses.
 
 ## 1.8.3
 
